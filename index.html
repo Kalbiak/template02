@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VivaTemporada — Aluguel de temporada com ofertas relâmpago</title>
+  <meta name="description" content="Landing page chamativa para aluguel de temporada com foco em conversão: banner promocional, contagem regressiva, barra de reserva fixa, destaques, depoimentos e modal de reserva."/>
+  <style>
+    :root{
+      --bg:#0b0f1c; --paper:#0f172a; --ink:#e6edf5; --muted:#94a3b8;
+      --brand:#fb7185; /* rose */
+      --brand2:#22d3ee; /* cyan */
+      --gold:#f59e0b;  /* promo */
+      --green:#22c55e;
+      --radius:18px; --shadow:0 12px 30px rgba(0,0,0,.45); --soft:0 6px 18px rgba(0,0,0,.25);
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f6f7fb; --paper:#ffffff; --ink:#0f172a; --muted:#475569; --shadow:0 12px 30px rgba(2,6,23,.08); --soft:0 6px 18px rgba(2,6,23,.06) }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:
+      radial-gradient(700px 300px at 0% -10%, rgba(251,113,133,.18), transparent 60%),
+      radial-gradient(500px 260px at 110% 0%, rgba(34,211,238,.20), transparent 60%),
+      var(--bg); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{max-width:1200px;margin:auto;padding:16px}
+    .row{display:flex;align-items:center;gap:16px}
+
+    /* Promo ribbon */
+    .promo{position:relative;background:linear-gradient(90deg, var(--gold), #f97316);color:#0b0f1c}
+    .promo .container{display:flex;gap:12px;justify-content:center;align-items:center;padding:10px 16px;font-weight:800}
+    .timer{display:flex;gap:8px}
+    .badge{padding:6px 10px;border-radius:999px;background:#fff;color:#0b0f1c;font-weight:900}
+
+    /* Header */
+    .header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(15,23,42,.65);border-bottom:1px solid rgba(255,255,255,.06)}
+    @media(prefers-color-scheme: light){.header{background:rgba(255,255,255,.8)}}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900}
+    .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#0b0f1c;box-shadow:var(--soft)}
+    .nav{margin-left:auto;display:flex;gap:16px}
+    .nav a{padding:10px 12px;border-radius:12px;color:var(--muted)}
+    .nav a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+    .cta{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#0b0f1c;padding:10px 14px;border-radius:12px;font-weight:800;box-shadow:var(--soft)}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden}
+    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:38px 16px 10px;align-items:center}
+    .hero-card{background:var(--paper);border:1px solid rgba(255,255,255,.08);border-radius:calc(var(--radius)+4px);padding:26px;box-shadow:var(--shadow);position:relative}
+    .hero h1{font-size:clamp(30px,4.5vw,48px);line-height:1.04;margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 16px}
+    .spark{position:absolute;inset:auto -20% -20% auto;filter:blur(40px);width:440px;height:440px;background:radial-gradient(closest-side, rgba(251,113,133,.35), transparent 70%)}
+
+    /* Booking strip */
+    .book{display:grid;grid-template-columns:1fr .8fr .8fr .8fr auto;gap:8px;margin-top:8px}
+    .field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+    .input,.select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--ink)}
+    @media(prefers-color-scheme: light){.input,.select{background:#f8fafc;border:1px solid #e2e8f0}}
+    .btn{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:800}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#0b0f1c;box-shadow:var(--soft)}
+    .btn-outline{background:transparent;border:1px dashed rgba(255,255,255,.2);color:var(--ink)}
+
+    /* Category tabs */
+    .tabs{display:flex;gap:8px;overflow:auto;padding:6px 2px}
+    .tab{white-space:nowrap;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted)}
+    .tab.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#0b0f1c;border-color:transparent}
+
+    /* Grid cards */
+    .section{padding:24px 16px}
+    .section h2{margin:0 0 6px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--paper);border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;box-shadow:var(--soft);display:flex;flex-direction:column}
+    .thumb{position:relative;height:210px;overflow:hidden;background:#0a1222}
+    .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+    .card:hover .thumb img{transform:scale(1.06)}
+    .ribbon{position:absolute;left:10px;top:10px;background:#22c55e;color:#052e1a;font-weight:900;padding:6px 10px;border-radius:999px;font-size:12px}
+    .content{padding:14px;display:grid;gap:8px}
+    .title{display:flex;justify-content:space-between;font-weight:900}
+    .meta{display:flex;gap:10px;color:var(--muted);font-size:13px}
+    .price{display:flex;align-items:center;justify-content:space-between}
+
+    /* Social proof */
+    .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .kpi{background:var(--paper);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;text-align:center;box-shadow:var(--soft)}
+    .kpi strong{font-size:22px}
+
+    /* Testimonials */
+    .carousel{position:relative}
+    .slides{display:flex;gap:16px;overflow:auto;scroll-snap-type:x mandatory}
+    .slide{scroll-snap-align:start;min-width:320px;flex:0 0 320px;background:var(--paper);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;box-shadow:var(--soft)}
+    .stars{color:#facc15}
+
+    /* Sticky bottom bar (mobile) */
+    .sticky{position:sticky;bottom:0;z-index:50;background:linear-gradient(180deg, transparent, rgba(15,23,42,.85));padding:14px 16px}
+    .sticky-inner{display:none;gap:8px}
+
+    /* Modal */
+    .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{width:min(860px,100%);background:var(--paper);border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+    .modal header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .modal .body{padding:16px;display:grid;gap:10px}
+
+    footer{padding:36px 16px;border-top:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.12)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-inner{grid-template-columns:1fr}
+      .book{grid-template-columns:1fr 1fr 1fr auto}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .proof{grid-template-columns:repeat(2,1fr)}
+      .sticky-inner{display:grid;grid-template-columns:1fr auto}
+    }
+    @media (max-width: 640px){
+      .book{grid-template-columns:1fr 1fr auto}
+      .grid{grid-template-columns:1fr}
+      .nav{display:none}
+    }
+      /* Placeholders quando a imagem falha */
+    .thumb.ph{background:repeating-linear-gradient(45deg,#0a1222,#0a1222 10px,#0c1530 10px,#0c1530 20px)}
+    .thumb.ph::after{content:"Foto indisponível";position:absolute;inset:0;display:grid;place-items:center;color:#9fb3d3;font-weight:800;letter-spacing:.3px;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent)}
+  </style>
+</head>
+<body>
+  <!-- Promo ribbon -->
+  <div class="promo">
+    <div class="container">
+      <span class="badge">15% OFF</span>
+      Semana VivaTemporada — termina em
+      <span class="timer" id="timer">00:00:00</span>
+      <span class="badge" style="background:#fff3">Use: VIVA15</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container row">
+      <div class="brand">
+        <div class="logo">VT</div>
+        <span>VivaTemporada</span>
+      </div>
+      <nav class="nav">
+        <a href="#explorar">Explorar</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a class="cta" href="#" id="navReservar">Reservar agora</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-card">
+        <div class="spark" aria-hidden="true"></div>
+        <h1>Suas férias com <span style="background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent">menos clique</span> e mais emoção.</h1>
+        <p>Ofertas selecionadas, avaliações reais e reserva em segundos. Aproveite a semana de descontos com o cupom <strong>VIVA15</strong>.</p>
+        <form id="bookForm" class="book" autocomplete="off">
+          <div class="field"><label>Destino</label><input id="q" class="input" placeholder="Cidade, praia ou serra"/></div>
+          <div class="field"><label>Check‑in</label><input id="ci" class="input" type="date"/></div>
+          <div class="field"><label>Check‑out</label><input id="co" class="input" type="date"/></div>
+          <div class="field"><label>Hóspedes</label><select id="guests" class="select"><option value="">Qualquer</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+          <button class="btn btn-primary" type="submit">Buscar</button>
+        </form>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-t="todos">Todos</button>
+          <button class="tab" data-t="praia">Praia</button>
+          <button class="tab" data-t="serra">Serra</button>
+          <button class="tab" data-t="cidade">Cidade</button>
+          <button class="tab" data-t="luxo">Luxo</button>
+          <button class="tab" data-t="pet">Pet‑friendly</button>
+        </div>
+      </div>
+      <div class="hero-card" style="padding:0;overflow:hidden" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1600&auto=format&fit=crop" alt="Piscina de resort ao entardecer"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ofertas/Provas sociais -->
+  <section id="ofertas" class="section container">
+    <h2>Ofertas quentes</h2>
+    <p class="muted">Seleção com melhor custo‑benefício da semana. Use o cupom <strong>VIVA15</strong>.</p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="section container">
+    <div class="proof">
+      <div class="kpi"><strong>4.8★</strong><div class="muted">Média de avaliação</div></div>
+      <div class="kpi"><strong>+12k</strong><div class="muted">Hóspedes felizes</div></div>
+      <div class="kpi"><strong>100%</strong><div class="muted">Pagamentos seguros</div></div>
+      <div class="kpi"><strong>R$</strong><div class="muted">Sem taxas ocultas</div></div>
+    </div>
+  </section>
+
+  <section id="depoimentos" class="section container">
+    <h2>Quem já viveu a experiência</h2>
+    <div class="carousel">
+      <div class="slides" id="slides"></div>
+    </div>
+  </section>
+
+  <!-- Sticky bottom booking (mobile) -->
+  <div class="sticky">
+    <div class="container">
+      <div class="sticky-inner">
+        <input class="input" id="q2" placeholder="Buscar destino"/>
+        <button class="btn btn-primary" id="btnSticky">Buscar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Reserva -->
+  <div id="modal" class="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <header>
+        <strong id="mTitle">Reserva</strong>
+        <button class="btn btn-outline" id="mClose">Fechar</button>
+      </header>
+      <div class="body">
+        <div class="row" style="justify-content:space-between">
+          <div class="muted" id="mMeta"></div>
+          <div><strong id="mPrice"></strong> <span class="muted">/ noite</span></div>
+        </div>
+        <div class="row">
+          <input class="input" id="mNome" placeholder="Seu nome"/>
+          <input class="input" id="mWhats" placeholder="WhatsApp"/>
+          <input class="input" id="mEmail" type="email" placeholder="E‑mail"/>
+          <button class="btn btn-primary" id="mBook">Solicitar agora</button>
+        </div>
+        <p class="muted" id="mMsg" style="margin:6px 0 0">É só uma simulação — nenhum dado é enviado.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container row">
+      <div class="brand"><div class="logo">VT</div><span>VivaTemporada</span></div>
+      <div class="nav" style="margin-left:auto">
+        <a href="#">Termos</a>
+        <a href="#">Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Dados simulados =====
+    const RS = new Intl.NumberFormat('pt-BR',{style:'currency', currency:'BRL'});
+    const props = [
+      {id:1,titulo:'Pé na Areia Premium',local:'Natal • RN',preco:760,tag:'praia',img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1500&auto=format&fit=crop'},
+      {id:2,titulo:'Cabana da Serra',local:'Canela • RS',preco:540,tag:'serra',img:'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?q=80&w=1500&auto=format&fit=crop'},
+      {id:3,titulo:'Loft Central Design',local:'São Paulo • SP',preco:690,tag:'cidade',img:'https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1500&auto=format&fit=crop'},
+      {id:4,titulo:'Vila das Palmeiras',local:'Trancoso • BA',preco:980,tag:'luxo',img:'https://images.unsplash.com/photo-1505691723518-36a5ac3b2b8f?q=80&w=1500&auto=format&fit=crop'},
+      {id:5,titulo:'Refúgio Pet',local:'Ubatuba • SP',preco:420,tag:'pet',img:'https://images.unsplash.com/photo-1499696010180-025ef7ac3390?q=80&w=1500&auto=format&fit=crop'},
+      {id:6,titulo:'Casa do Pôr‑do‑Sol',local:'Florianópolis • SC',preco:850,tag:'praia',img:'https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1500&auto=format&fit=crop'}
+    ];
+
+    const reviews=[
+      {n:'Carla',t:'Reserva perfeita e sem surpresas. Voltaremos!',r:5},
+      {n:'Hugo',t:'Atendimento rápido e ofertas honestas.',r:5},
+      {n:'Bianca',t:'Amei o loft, fotos fiéis e check‑in descomplicado.',r:4},
+      {n:'Paulo',t:'Cupom funcionou e o preço ficou ótimo!',r:5}
+    ];
+
+    const el = s => document.querySelector(s); const els = s => [...document.querySelectorAll(s)];
+
+    function createCard(p){
+      const art = document.createElement('article');
+      art.className = 'card'; art.dataset.id = p.id;
+      // thumb
+      const thumb = document.createElement('div'); thumb.className = 'thumb';
+      const img = new Image();
+      img.alt = `${p.titulo} em ${p.local}`; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy='no-referrer';
+      img.src = p.img;
+      img.onerror = ()=>{ thumb.classList.add('ph'); img.remove(); };
+      thumb.appendChild(img);
+      const rib = document.createElement('span'); rib.className='ribbon'; rib.textContent = p.tag.toUpperCase(); thumb.appendChild(rib);
+      art.appendChild(thumb);
+      // content
+      const content = document.createElement('div'); content.className='content';
+      const title = document.createElement('div'); title.className='title';
+      title.innerHTML = `<span>${p.titulo}</span><small class="muted">${p.local}</small>`;
+      const meta = document.createElement('div'); meta.className='meta'; meta.textContent = 'Capac. 4 hóspedes • Cancelamento flexível';
+      const price = document.createElement('div'); price.className='price';
+      const strong = document.createElement('strong'); strong.textContent = RS.format(p.preco) + '/noite';
+      const btn = document.createElement('button'); btn.className='btn btn-primary rsv'; btn.dataset.id=p.id; btn.textContent='Reservar';
+      price.append(strong, btn);
+      content.append(title, meta, price);
+      art.appendChild(content);
+      // evento
+      btn.addEventListener('click', openModal);
+      return art;
+    }
+
+    function render(list){
+      const grid = el('#grid');
+      grid.innerHTML = '';
+      list.forEach(p=> grid.appendChild(createCard(p)));
+    }
+
+    // Tabs
+    els('.tab').forEach(t=> t.addEventListener('click',()=>{
+      els('.tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
+      const tag = t.dataset.t;
+      const list = tag==='todos'? props : props.filter(p=> p.tag===tag);
+      render(list);
+      el('#ofertas').scrollIntoView({behavior:'smooth'});
+    }));
+
+    // Busca
+    el('#bookForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const q = el('#q').value.trim().toLowerCase();
+      const list = props.filter(p=> !q || `${p.titulo} ${p.local}`.toLowerCase().includes(q));
+      render(list);
+      el('#ofertas').scrollIntoView({behavior:'smooth'});
+    });
+    el('#btnSticky').onclick = ()=>{
+      const q = el('#q2').value.trim().toLowerCase();
+      const list = props.filter(p=> !q || `${p.titulo} ${p.local}`.toLowerCase().includes(q));
+      render(list);
+      el('#ofertas').scrollIntoView({behavior:'smooth'});
+    }
+
+    // Modal reserva
+    let atual=null;
+    function openModal(e){
+      const id = +e.currentTarget.dataset.id;
+      const p = props.find(x=>x.id===id);
+      if(!p) return; atual=p;
+      el('#mTitle').textContent = `${p.titulo}`;
+      el('#mMeta').textContent = p.local;
+      el('#mPrice').textContent = RS.format(p.preco);
+      toggle(true);
+    }
+    el('#mClose').onclick = ()=> toggle(false);
+    function toggle(show){ const m = el('#modal'); m.style.display = show? 'flex':'none'; m.setAttribute('aria-hidden', show? 'false':'true'); }
+    el('#mBook').onclick = ()=>{ el('#mMsg').textContent = 'Pedido registrado (protótipo). Entraremos em contato por WhatsApp/e‑mail.'; setTimeout(()=>toggle(false),1200); }
+    el('#navReservar').onclick = (e)=>{ e.preventDefault(); const any = props[0]; atual=any; el('#mTitle').textContent=any.titulo; el('#mMeta').textContent=any.local; el('#mPrice').textContent=RS.format(any.preco); toggle(true); }
+
+    // Depoimentos
+    el('#slides').innerHTML = reviews.map(r=>`<div class='slide'><div class='stars'>${'★'.repeat(r.r)}${'☆'.repeat(5-r.r)}</div><p style='margin:6px 0'>${r.t}</p><small class='muted'>— ${r.n}</small></div>`).join('');
+
+    // Countdown 24h
+    const end = Date.now()+24*60*60*1000; function tick(){ const s=Math.max(0,Math.floor((end-Date.now())/1000)); const h=String(Math.floor(s/3600)).padStart(2,'0'); const m=String(Math.floor((s%3600)/60)).padStart(2,'0'); const ss=String(s%60).padStart(2,'0'); el('#timer').textContent=`${h}:${m}:${ss}`; requestAnimationFrame(tick);} tick();
+
+    // Init
+    render(props);
+  </script>
+</body>
+</html>
